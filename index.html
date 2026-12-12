@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Kanban</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Meu Kanban</h1>
+
+    <form id="formulario">
+        <h2 id="tituloForm">Cadastrar tarefa</h2>
+        <label>Título:</label>
+        <input type="text" id="titulo" required>
+        <label>Descrição:</label>
+        <textarea id="descricao" required></textarea>
+        <label>Prioridade:</label>
+        <select id="prioridade" required>
+            <option value="">Escolha</option>
+            <option>Baixa</option>
+            <option>Média</option>
+            <option>Alta</option>
+        </select>
+        <label>Prazo:</label>
+        <input type="date" id="prazo" required>
+        <button id="salvar">Cadastrar</button>
+        <button type="button" id="cancelar" style="display:none">Cancelar</button>
+    </form>
+
+    <div class="quadro">
+        <div class="coluna">
+            <h2>A fazer (<span id="qtd0">0</span>)</h2>
+            <div id="lista0"></div>
+        </div>
+        <div class="coluna">
+            <h2>Em andamento (<span id="qtd1">0</span>)</h2>
+            <div id="lista1"></div>
+        </div>
+        <div class="coluna">
+            <h2>Concluídas (<span id="qtd2">0</span>)</h2>
+            <div id="lista2"></div>
+        </div>
+    </div>
+
+    <div class="grafico">
+        <h2>Tarefas por situação</h2>
+        <canvas id="graficoKanban"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
